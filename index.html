@@ -1,0 +1,84 @@
+<html>
+<head>
+<title>
+Flavorless To-Do List</title>
+</head>
+
+<body>
+<marquee>hello every one, This is a simple to-do list app for flavorless from hackclub without using any css, check it out!</marquee>
+<center>
+<h1><em>Flavorless</em>’s to-do list</h1>
+</center>
+
+<div id="todo-container">
+<h1><mark><em>To-do list</em></mark></h1>
+
+<input type="text" id="taskInput" placeholder="enter a task">
+<button onclick="addTask()">Add Task</button>
+<ol id="tasklist"></ol>
+</div>
+
+
+<p>YOU WASTE MORE TIME AVOIDING THE TASK</p>
+<p>
+<small>than it would take it to just do it!!</small>
+</p>
+<hr />
+
+
+<button command="show-modal" commandfor="my-dialog">Click here</button>
+
+<dialog id="my-dialog">
+<p>What are u wating for? Go do your tasks. Take it from me, it’s better to do it now!</p>
+<strong><em>You still here 😡🙃!</em></strong><br>
+<button commandfor="my-dialog" command="close">Close</button>
+</dialog><br>
+
+
+<input type="radio" id="a" name="x">
+<label for="a">Be happy and be a good organiser so you can achieve your goals.</label><br>
+
+<input type="radio" id="ah" name="x">
+<label for="ah">Fail, but u will start again.</label><br>
+
+<input type="radio" id="ahh" name="x">
+<label for="ahh">Fail, and u will do nothing. I hate u already:(🙄.</label>
+
+<br>
+
+
+<script>
+function addTask()   {
+const input  =  document.getElementById('taskInput');
+const list =  document.getElementById('tasklist');
+const text = input.value.trim();
+
+
+if (text === "") return;
+
+const tags = text.match(/#\w+/g) || [];
+
+const cleanText = text.replace(/#\w+/g, '').trim();
+
+const li = document.createElement('li');
+
+    li.innerHTML = `
+<span>${cleanText}</span>
+
+<span>${tags.join(' ')}</span>
+
+
+<button onclick="this.parentElement.remove()">x</button>
+`;
+
+list.appendChild(li);
+input.value = '';
+}
+
+
+</script>
+
+</body>
+</html>
+
+
